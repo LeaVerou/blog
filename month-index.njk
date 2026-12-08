@@ -1,16 +1,23 @@
----
-layout: "page.njk"
-pagination:
-  data: collections.postsByMonth.blog
-  size: 1
-  alias: month
-permalink: /blog/{{ month | replace("-", "/") }}/
-override:tags: []
-eleventyImport:
-  collections: ["postsByMonth"]
-eleventyComputed:
-  title: "Posts from {{ month | format_date({month: 'long', year: 'numeric'}) }}"
+---js
+{
+	layout: "page.njk",
+	pagination: {
+		data: "collections.postsByMonth",
+		size: 1,
+		alias: "month",
+		before: function(paginationData, fullData) {
+			// Keep months with posts in this blog. siteArea is not computed yet here, so take the blog from the path.
+			let blog = fullData.page.filePathStem.split("/")[1];
+			return paginationData.filter(month => this.from_blog(fullData.collections.postsByMonth[month], blog).length);
+		},
+	},
+	permalink: "/blog/{{ month | replace('-', '/') }}/",
+	"override:tags": [],
+	eleventyComputed: {
+		title: "Posts from {{ month | format_date({month: 'long', year: 'numeric'}) }}",
+	},
+}
 ---
 
 {% import "_posts.njk" as posts %}
-{{ posts.list(collections.postsByMonth[siteArea][month], {style: "compact"}) }}
+{{ posts.list(collections.postsByMonth[month] | from_blog(siteArea), {style: "compact"}) }}

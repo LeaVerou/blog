@@ -9,13 +9,14 @@ override:tags: []
 
 <ol class="tags-index subtle-markers">
 {% set orphan_count = 0 %}
-{% for tag, posts in collections.postsByTag[siteArea] %}
-	{% if posts.length > 1 %}
+{% for tag, posts in collections.postsByTag %}
+	{% set blogPosts = posts | from_blog(siteArea) %}
+	{% if blogPosts.length > 1 %}
 	<li>{{ tags.one(tag) }}
-		<span class="post-count">({{ posts.length }} posts)</span>
+		<span class="post-count">({{ blogPosts.length }} posts)</span>
 		{% if posts.aliases %}<div class="aliases">+ {% for alias in posts.aliases %}{{ tags.one(alias) }}{% endfor %}</div>{% endif %}
 	</li>
-	{% else %}
+	{% elif blogPosts.length %}
 	{% set orphan_count = orphan_count + 1 %}
 	{% endif %}
 {% endfor %}
@@ -27,10 +28,11 @@ override:tags: []
 <p>The following tags are only used by a single post.</p>
 
 <ol class="tags-index subtle-markers">
-{% for tag, posts in collections.postsByTag[siteArea] %}
-	{% if posts.length === 1 %}
+{% for tag, posts in collections.postsByTag %}
+	{% set blogPosts = posts | from_blog(siteArea) %}
+	{% if blogPosts.length === 1 %}
 	<li>
-		<a href="{{ posts[0].url }}">{{ tag | format_tag }}</a>
+		<a href="{{ blogPosts[0].url }}">{{ tag | format_tag }}</a>
 	</li>
 	{% endif %}
 {% endfor %}

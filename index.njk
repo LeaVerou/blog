@@ -1,15 +1,19 @@
----
-title: "Blog"
-override:tags: []
-layout: "page.njk"
-pagination: {
-	data: collections.published.blog,
-	size: 15
+---js
+{
+	title: "Blog",
+	"override:tags": [],
+	layout: "page.njk",
+	pagination: {
+		data: "collections.published",
+		size: 15,
+		before: function(paginationData, fullData) {
+			// Keep posts of this blog. siteArea is not computed yet here, so take the blog from the path.
+			let blog = fullData.page.filePathStem.split("/")[1];
+			return this.from_blog(paginationData, blog);
+		},
+	},
+	permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}{% endif %}/index.html",
 }
-eleventyImport: {
-	collections: ["published"]
-}
-permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}{% endif %}/index.html"
 ---
 
 {% include "_yearly.njk" %}
