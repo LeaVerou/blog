@@ -2,14 +2,12 @@
 {
 	layout: "page.njk",
 	pagination: {
-		data: "collections.postsByYear",
+		data: "collections.postsByYearByBlog.blog",
 		size: 1,
 		alias: "year",
-		before: function(paginationData, fullData) {
-			// Keep years with posts in this blog. siteArea is not computed yet here, so take the blog from the path.
-			let blog = fullData.page.filePathStem.split("/")[1];
-			return paginationData.filter(year => this.from_blog(fullData.collections.postsByYear[year], blog).length);
-		},
+	},
+	eleventyImport: {
+		collections: ["postsByYearByBlog"],
 	},
 	permalink: "/blog/{{ year }}/",
 	"override:tags": [],
@@ -22,4 +20,4 @@
 {% include "_yearly.njk" %}
 
 {% import "_posts.njk" as posts %}
-{{ posts.list(collections.postsByYear[ year ] | from_blog(siteArea), {style: "compact"}) }}
+{{ posts.list(collections.postsByYearByBlog[siteArea][ year ], {style: "compact"}) }}

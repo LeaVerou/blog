@@ -1,25 +1,28 @@
 ---js
 {
 	pagination: {
-		data: "collections.postsByTag",
+		data: "collections.postsByTagByBlog.blog",
 		size: 1,
-		before: function(paginationData, fullData) {
-			// Filter out orphan tags. siteArea is not computed yet here, so take the blog from the path.
-			let blog = fullData.page.filePathStem.split("/")[1];
-			return paginationData.filter(tag => this.from_blog(fullData.collections.postsByTag[tag], blog).length > 1);
+		before: function(tags, fullData) {
+			// Filter out orphan tags
+			let postsByTag = fullData.pagination.data.split(".").reduce((data, key) => data[key], fullData);
+			return tags.filter(tag => postsByTag[tag].length > 1);
 		},
 		alias: "tag",
+	},
+	eleventyImport: {
+		collections: ["postsByTagByBlog"],
 	},
 	permalink: "/blog/tags/{{ tag }}/",
 	layout: "page.njk",
 	"override:tags": [],
 	eleventyComputed: {
-		title: "{{ collections.postsByTag[ tag ] | from_blog(siteArea) | length | pluralize('post') }} on {{ tag | format_tag }}"
+		title: "{{ collections.postsByTagByBlog[siteArea][ tag ].length | pluralize('post') }} on {{ tag | format_tag }}"
 	}
 }
 ---
 
-{% set taglist = collections.postsByTag[ tag ] | from_blog(siteArea) %}
+{% set taglist = collections.postsByTagByBlog[siteArea][ tag ] %}
 {% set post_style = "compact" if taglist.length > 10 %}
 {% import "_posts.njk" as posts with context %}
 {{ posts.list(taglist, {style: post_style }) }}
