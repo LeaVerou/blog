@@ -1,13 +1,21 @@
----
-pagination:
-  data: collections.postsByMonth
-  size: 1
-  alias: month
-permalink: /blog/{{ month | replace("-", "/") }}/
-override:tags: []
-eleventyComputed:
-  title: "Posts from {{ month | format_date({month: 'long', year: 'numeric'}) }}"
+---js
+{
+	layout: "page.njk",
+	pagination: {
+		data: "collections.postsByMonthByBlog.blog",
+		size: 1,
+		alias: "month",
+	},
+	eleventyImport: {
+		collections: ["postsByMonthByBlog"],
+	},
+	permalink: "/blog/{{ month | replace('-', '/') }}/",
+	"override:tags": [],
+	eleventyComputed: {
+		title: "Posts from {{ month | format_date({month: 'long', year: 'numeric'}) }}",
+	},
+}
 ---
 
 {% import "_posts.njk" as posts %}
-{{ posts.list(collections.postsByMonth[month], {style: "compact"}) }}
+{{ posts.list(collections.postsByMonthByBlog[siteArea][month], {style: "compact"}) }}

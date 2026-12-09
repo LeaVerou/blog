@@ -1,15 +1,23 @@
----
-pagination:
-  data: collections.postsByYear
-  size: 1
-  alias: year
-permalink: /blog/{{ year }}/
-override:tags: []
-eleventyComputed:
-  title: "Posts from {{ year }}"
+---js
+{
+	layout: "page.njk",
+	pagination: {
+		data: "collections.postsByYearByBlog.blog",
+		size: 1,
+		alias: "year",
+	},
+	eleventyImport: {
+		collections: ["postsByYearByBlog"],
+	},
+	permalink: "/blog/{{ year }}/",
+	"override:tags": [],
+	eleventyComputed: {
+		title: "Posts from {{ year }}",
+	},
+}
 ---
 
 {% include "_yearly.njk" %}
 
 {% import "_posts.njk" as posts %}
-{{ posts.list(collections.postsByYear[ year ], {style: "compact"}) }}
+{{ posts.list(collections.postsByYearByBlog[siteArea][ year ], {style: "compact"}) }}

@@ -1,12 +1,17 @@
----
-title: "Blog"
-override:tags: []
-layout: "page.njk"
-pagination: {
-	data: collections.published,
-	size: 15
+---js
+{
+	title: "Blog",
+	"override:tags": [],
+	layout: "page.njk",
+	pagination: {
+		data: "collections.publishedByBlog.blog",
+		size: 15,
+	},
+	eleventyImport: {
+		collections: ["publishedByBlog"],
+	},
+	permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}{% endif %}/index.html",
 }
-permalink: "/blog/{% if pagination.pageNumber > 0 %}page/{{ pagination.pageNumber + 1 }}{% endif %}/index.html"
 ---
 
 {% include "_yearly.njk" %}

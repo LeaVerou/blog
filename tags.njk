@@ -1,28 +1,28 @@
 ---js
 {
 	pagination: {
-		data: "collections",
+		data: "collections.postsByTagByBlog.blog",
 		size: 1,
-		before: function(paginationData, fullData) {
-			// Filter out orphan tags and fake tags
-			return paginationData.filter(tag => {
-				return !["blog", "all"].includes(tag)
-					&& fullData.collections[tag].length > 1
-					&& !tag.startsWith("postsBy")
-					;
-			});
+		before: function(tags, fullData) {
+			// Filter out orphan tags
+			let postsByTag = fullData.pagination.data.split(".").reduce((data, key) => data[key], fullData);
+			return tags.filter(tag => postsByTag[tag].length > 1);
 		},
 		alias: "tag",
 	},
+	eleventyImport: {
+		collections: ["postsByTagByBlog"],
+	},
 	permalink: "/blog/tags/{{ tag }}/",
+	layout: "page.njk",
 	"override:tags": [],
 	eleventyComputed: {
-		title: "{{ collections[ tag ].length | pluralize('post') }} on {{ tag | format_tag }}"
+		title: "{{ collections.postsByTagByBlog[siteArea][ tag ].length | pluralize('post') }} on {{ tag | format_tag }}"
 	}
 }
 ---
 
-{% set taglist = collections[ tag ] | reverse %}
+{% set taglist = collections.postsByTagByBlog[siteArea][ tag ] %}
 {% set post_style = "compact" if taglist.length > 10 %}
-{% import "_posts.njk" as posts %}
+{% import "_posts.njk" as posts with context %}
 {{ posts.list(taglist, {style: post_style }) }}
