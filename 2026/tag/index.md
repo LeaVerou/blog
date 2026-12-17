@@ -18,6 +18,13 @@ image: images/w3ctag-july2022.jpg
   </figcaption>
 </figure>
 
+<article class="note" style="--label: 'Update'">
+
+[I got elected](https://www.w3.org/news/2026/w3c-advisory-committee-elects-technical-architecture-group/)!! Thank you so much to every W3C member organization who voted for me, for trusting me a third time with this huge responsibility towards the Open Web. 🥹
+After two years away, I can’t wait to get back to work alongside my fellow TAG members, and I will do my best to justify the confidence the W3C membership has placed in me.
+
+</article>
+
 <article class="note" style="--label: 'Context'">
 
 I had the great honor of being elected to the TAG by the W3C membership in [2020](https://lea.verou.me/2020/11/tag/) and again in [2022](https://lea.verou.me/2022/11/tag-2/), serving two terms from 2021 to 2025.
